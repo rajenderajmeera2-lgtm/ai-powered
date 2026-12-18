@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Lumen — your learning, remembered</title>
+  <style>
+    :root{--ink:#17202e;--muted:#758092;--line:#e9ecf1;--purple:#6857e8;--purple-dark:#5645cf;--soft:#f4f2ff;--green:#32a77a;--surface:#fff;--bg:#f6f7fb;--shadow:0 12px 40px rgba(30,40,65,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "DM Sans",sans-serif}button,input{font:inherit}button{cursor:pointer}
+    .app{max-width:1512px;min-height:100vh;margin:auto;display:grid;grid-template-columns:244px minmax(0,1fr)}
+    aside{border-right:1px solid var(--line);background:#fff;padding:27px 17px;display:flex;flex-direction:column;min-height:100vh}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 9px 35px;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}.logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#8d7cff,#5d4ce0);display:grid;place-items:center;color:#fff;box-shadow:0 5px 13px #7262df55}.logo svg{width:22px}
+    .eyebrow{font-size:10px;font-weight:700;color:#9aa3b0;letter-spacing:1.15px;text-transform:uppercase;padding:0 12px;margin:0 0 11px}
+    .nav{display:grid;gap:4px}.nav button{height:42px;border:0;background:transparent;color:#738092;border-radius:10px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}.nav button.active{background:#f1efff;color:var(--purple)}
+    .nav button:hover:not(.active){background:#f7f8fb;color:#344154}.sidebar-spacer{height:30px}
+    .streak{margin-top:auto;border-radius:15px;padding:16px;background:linear-gradient(150deg,#faf5ff,#f0edff);position:relative;overflow:hidden}.streak:after{content:"";position:absolute;width:82px;height:82px;border:1px solid #ded9ff;border-radius:50%;right:-26px;top:-29px}.streak-top{font-weight:700;font-size:13px}.streak p{margin:6px 0 13px;color:#7f8497;font-size:11px;line-height:1.55}.streak button{border:0;background:#fff;color:var(--purple);font-size:11px;font-weight:700;border-radius:7px;padding:8px 10px}.profile{display:flex;align-items:center;gap:10px;padding:22px 6px 0}.avatar{width:35px;height:35px;display:grid;place-items:center;background:#ffead8;border-radius:50%;font-weight:700;color:#985d29}.profile strong{font-size:12px}.profile small{display:block;color:#9aa3af;font-size:10px;margin-top:3px}
+    main{padding:0 38px 40px;min-width:0}.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.crumb{font-size:12px;color:#929aaa}.crumb b{color:#303b4b;font-weight:600}.top-actions{display:flex;align-items:center;gap:16px}.date{font-size:12px;color:#7d8798}.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#687386;display:grid;place-items:center;position:relative}.icon-btn svg{width:17px;stroke:currentColor;fill:none;stroke-width:1.7}.ping{position:absolute;background:#ed6b6b;border:2px solid #fff;width:8px;height:8px;border-radius:50%;top:7px;right:7px}
+    .welcome{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}.welcome h1{font:700 29px Manrope,sans-serif;letter-spacing:-1px;margin:0 0 7px}.welcome p{margin:0;color:#7b8697;font-size:13px}.date-chip{background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:10px;color:#737e90;font-size:11px}
+    .hero{border-radius:18px;background:linear-gradient(108deg,#6152dc,#8271f2);color:white;min-height:192px;padding:25px 29px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 10px 24px #6c5ce044}.hero:after,.hero:before{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;pointer-events:none}.hero:before{width:290px;height:290px;right:95px;top:-177px}.hero:after{width:380px;height:380px;right:-110px;top:-205px}.hero-content{max-width:520px;z-index:1}.pill{font-size:10px;display:inline-flex;align-items:center;gap:6px;background:#ffffff24;padding:6px 9px;border-radius:20px;letter-spacing:.2px}.sparkle{font-size:13px}.hero h2{font:700 22px Manrope,sans-serif;letter-spacing:-.5px;margin:13px 0 7px}.hero p{margin:0;color:#e3defe;font-size:12px;line-height:1.65;max-width:480px}.hero button{margin-top:17px;border:0;border-radius:9px;background:#fff;color:#604fe0;padding:10px 14px;font-size:11px;font-weight:700;box-shadow:0 3px 8px #4436b355}.hero-art{z-index:1;margin-right:45px;width:126px;height:126px;border-radius:50%;background:#ffffff16;display:grid;place-items:center;position:relative}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff33;border-radius:50%;inset:12px}.hero-art:after{inset:25px}.book{width:48px;height:54px;background:#ffcf77;border-radius:8px 11px 11px 8px;position:relative;transform:rotate(-9deg);box-shadow:9px 4px 0 #f7a963}.book:before{content:"";position:absolute;height:34px;width:2px;left:8px;top:10px;background:#fff7d9}.book:after{content:"✦";position:absolute;color:#fff;font-size:17px;right:10px;top:12px}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;margin:27px 0 13px}.section-heading h3{font:700 15px Manrope,sans-serif;margin:0;letter-spacing:-.2px}.section-heading button{border:0;background:none;color:var(--purple);font-size:11px;font-weight:700}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric{border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:15px 15px 13px;min-height:95px}.metric-label{color:#8490a0;font-size:10px;display:flex;justify-content:space-between;align-items:center}.metric-label svg{width:16px;stroke:#9b8cff;fill:none;stroke-width:1.8}.metric-value{font:700 21px Manrope,sans-serif;margin-top:9px;letter-spacing:-.5px}.metric-value span{font:500 10px "DM Sans",sans-serif;color:#9ba3b0;letter-spacing:0}.metric-note{font-size:9px;color:#36a77d;margin-top:2px}
+    .columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.8fr);gap:17px;margin-top:25px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 18px}.card-head{display:flex;justify-content:space-between;align-items:center}.card-head h3{margin:0;font:700 13px Manrope,sans-serif}.card-head span{font-size:10px;color:#9aa3b1}.chart-wrap{height:155px;margin-top:12px;position:relative}.chart{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-between;color:#a6adba;font-size:9px;margin-top:-3px}.chart-note{font-size:9px;color:#6b5cdd;background:#f4f2ff;border-radius:12px;padding:5px 8px}
+    .subject-list{margin-top:12px;display:grid;gap:13px}.subject{display:grid;grid-template-columns:28px 1fr 30px;align-items:center;gap:10px}.subject-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px}.subject-name{font-size:10px;font-weight:600}.subject-track{height:4px;background:#f0f1f5;border-radius:4px;margin-top:6px;overflow:hidden}.subject-track i{height:100%;display:block;border-radius:4px}.subject-score{text-align:right;font-size:10px;color:#7c8798}.memory-card{margin-top:16px;background:#fbfaff;border:1px solid #eeebff;border-radius:13px;padding:14px 15px}.memory-title{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;color:#6152dc}.memory-title .mini{font-size:13px}.memory-text{font-size:10px;color:#7a8495;line-height:1.55;margin-top:8px}.memory-tags{display:flex;gap:6px;margin-top:10px}.memory-tags span{font-size:9px;background:#efedff;color:#7568ca;padding:4px 7px;border-radius:10px}
+    .coach{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:17px;margin-top:20px}.chat-card{padding:17px 18px 14px;min-height:264px;display:flex;flex-direction:column}.chat-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f1f4;padding-bottom:12px}.coach-id{display:flex;align-items:center;gap:9px}.coach-mark{width:29px;height:29px;border-radius:10px;background:#f0edff;display:grid;place-items:center;color:#6756df}.coach-mark svg{width:16px;stroke:currentColor;fill:none;stroke-width:1.7}.coach-id strong{font-size:11px}.coach-id small{display:flex;align-items:center;gap:4px;font-size:9px;color:#8b95a4;margin-top:2px}.dot{width:5px;height:5px;background:#38b887;border-radius:50%}.mode-label{font-size:9px;border:1px solid var(--line);border-radius:20px;padding:5px 8px;color:#8993a2}
+    .messages{padding:13px 0 8px;display:flex;flex-direction:column;gap:9px;flex:1;max-height:147px;overflow:auto}.bubble{max-width:84%;font-size:10px;line-height:1.55;padding:9px 11px;border-radius:11px;background:#f5f6f9;color:#586477;align-self:flex-start}.bubble.user{align-self:flex-end;background:#f0edff;color:#5044b4}.bubble.system{background:#f5fcf8;color:#478d71;font-size:9px}.chat-form{display:flex;gap:8px;border-top:1px solid #f0f1f4;padding-top:11px}.chat-form input{flex:1;min-width:0;height:37px;border:1px solid #e8ebf0;border-radius:9px;padding:0 11px;outline:0;font-size:10px;color:var(--ink)}.chat-form input:focus{border-color:#9c91f2;box-shadow:0 0 0 3px #8a7de51c}.chat-form button{width:38px;border:0;background:#6857e8;border-radius:9px;color:#fff;display:grid;place-items:center}.chat-form button svg{width:15px;fill:none;stroke:currentColor;stroke-width:2}
+    .right-stack{display:grid;gap:13px;align-content:start}.session-card{padding:16px}.session-row{display:flex;justify-content:space-between;align-items:center}.session-row strong{font:700 12px Manrope,sans-serif}.session-row button{border:0;background:none;color:#6857e8;font-size:9px;font-weight:700}.session-sub{font-size:9px;color:#929baa;margin-top:4px}.session-progress{height:5px;background:#f0eff7;border-radius:5px;margin:14px 0 9px;overflow:hidden}.session-progress i{height:100%;display:block;width:62%;background:linear-gradient(90deg,#7768ec,#9f94f4);border-radius:5px}.session-foot{display:flex;justify-content:space-between;color:#98a1ae;font-size:9px}.session-foot b{color:#5d6878;font-weight:600}.memory-status{padding:13px 15px;display:flex;gap:10px;align-items:center}.memory-orb{width:31px;height:31px;flex:none;border-radius:10px;background:#effaf5;display:grid;place-items:center;color:#33a47b}.memory-orb svg{width:16px;stroke:currentColor;fill:none;stroke-width:1.7}.status-copy strong{font-size:10px;display:block}.status-copy small{color:#9aa3b0;font-size:9px;display:block;margin-top:3px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);padding:11px 16px;border-radius:10px;background:#222b3a;color:white;font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{transform:translate(-50%,0);opacity:1}.typing{display:flex;gap:4px;padding:4px 2px}.typing i{width:5px;height:5px;background:#9892c8;border-radius:50%;animation:pulse .8s infinite alternate}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes pulse{to{opacity:.3;transform:translateY(-3px)}}
+    @media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}main{padding:0 25px 35px}.coach{grid-template-columns:minmax(0,1fr) 260px}.hero-art{margin-right:12px}}
+    @media(max-width:850px){.app{grid-template-columns:70px minmax(0,1fr)}aside{padding:22px 10px}.brand{justify-content:center;padding:0 0 30px}.brand-name,.eyebrow,.nav button span,.streak,.profile-copy{display:none}.nav button{justify-content:center;padding:0}.profile{justify-content:center;padding:18px 0 0}.sidebar-spacer{height:20px}.columns{grid-template-columns:1fr 1fr}.coach{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr}.hero-art{width:95px;height:95px;margin-right:0}.hero-art:before{inset:8px}.hero-art:after{inset:17px}}
+    @media(max-width:620px){main{padding:0 16px 30px}.topbar{height:62px;margin-bottom:22px}.date{display:none}.welcome h1{font-size:24px}.date-chip{font-size:9px;padding:8px}.hero{padding:20px;min-height:190px}.hero h2{font-size:19px}.hero p{font-size:11px;max-width:310px}.hero-art{position:absolute;right:-16px;bottom:-10px;opacity:.5}.hero-content{max-width:100%}.metrics{grid-template-columns:1fr 1fr;gap:9px}.metric{padding:12px;min-height:87px}.columns{grid-template-columns:1fr;gap:11px}.coach{margin-top:12px}.right-stack{grid-template-columns:1fr 1fr}.card{padding:15px}.welcome{align-items:flex-start}.welcome p{max-width:240px;line-height:1.45}.crumb{font-size:10px}.top-actions{gap:9px}}
+    @media(max-width:390px){.app{grid-template-columns:54px minmax(0,1fr)}aside{padding:19px 7px}.right-stack{grid-template-columns:1fr}.welcome h1{font-size:21px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8c0-2 2-3 4-2l3 2 3-2c2-1 4 0 4 2v8c0 2-2 3-4 2l-3-2-3 2c-2 1-4 0-4-2z"/><path d="m9 10 3 2 3-2"/></svg></div><span class="brand-name">lumen</span></div>
+      <p class="eyebrow">Workspace</p>
+      <nav class="nav">
+        <button class="active" data-page="Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg><span>Overview</span></button>
+        <button data-page="My learning"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>My learning</span></button>
+        <button data-page="AI tutor"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/></svg><span>AI tutor</span></button>
+        <button data-page="My memory"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 4 5 4 7s3 4 8 4 8-2 8-4-3-4-8-4Z"/><path d="M4 7v5c0 2 3 4 8 4s8-2 8-4V7"/><path d="M4 12v5c0 2 3 4 8 4s8-2 8-4v-5"/></svg><span>My memory</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div><p class="eyebrow">Your space</p>
+      <nav class="nav">
+        <button data-page="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg><span>Settings</span></button>
+        <button data-page="Help center"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.8M12 17h.01"/></svg><span>Help center</span></button>
+      </nav>
+      <div class="streak"><div class="streak-top">🔥 &nbsp; 5 day streak</div><p>You're building a great habit. Keep the momentum going!</p><button id="streakButton">View progress&nbsp; →</button></div>
+      <div class="profile"><div class="avatar">A</div><div class="profile-copy"><strong>Alex Morgan</strong><small>Pro learner</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb">Workspace &nbsp;›&nbsp; <b>Overview</b></div><div class="top-actions"><span class="date" id="today"></span><button class="icon-btn" aria-label="Notifications"><span class="ping"></span><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><div class="avatar">A</div></div></header>
+      <div class="welcome"><div><h1>Good morning, Alex <span>✦</span></h1><p>Your learning journey is picking up right where you left off.</p></div><div class="date-chip" id="dateChip">✧ &nbsp; Your learning dashboard</div></div>
+      <section class="hero"><div class="hero-content"><span class="pill"><span class="sparkle">✧</span> YOUR PERSONALIZED LEARNING PATH</span><h2>Small steps. Real progress.</h2><p>Your study buddy remembers what clicks for you, spots the gaps, and helps you build on yesterday's wins.</p><button id="resumeButton">Pick up where I left off &nbsp;→</button></div><div class="hero-art"><div class="book"></div></div></section>
+      <div class="section-heading"><h3>Your learning at a glance</h3><button id="detailsButton">See all insights&nbsp; →</button></div>
+      <section class="metrics">
+        <div class="metric"><div class="metric-label">LEARNING STREAK <svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 3-1 4-2 4 1-5-2-9-5-11 0 4-1 6-3 9-3 5-1 12 7 12Z"/></svg></div><div class="metric-value">5 <span>days</span></div><div class="metric-note">↑ You're on a roll</div></div>
+        <div class="metric"><div class="metric-label">FOCUS TIME <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="metric-value">8.5 <span>hrs</span></div><div class="metric-note">↑ 12% from last week</div></div>
+        <div class="metric"><div class="metric-label">CONCEPTS MASTERED <svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></div><div class="metric-value">24 <span>concepts</span></div><div class="metric-note">↑ 4 this week</div></div>
+        <div class="metric"><div class="metric-label">MEMORIES KEPT <svg viewBox="0 0 24 24"><path d="M12 3C7 3 4 5 4 7s3 4 8 4 8-2 8-4-3-4-8-4Z"/><path d="M4 7v5c0 2 3 4 8 4s8-2 8-4V7"/></svg></div><div class="metric-value" id="memoryCount">12 <span>insights</span></div><div class="metric-note" id="memoryNote">Your tutor is learning you</div></div>
+      </section>
+      <section class="columns">
+        <div class="card"><div class="card-head"><h3>Weekly focus</h3><span class="chart-note">+18% this week</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 600 170" preserveAspectRatio="none" aria-label="Weekly focus chart"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8172ed" stop-opacity=".2"/><stop offset="1" stop-color="#8172ed" stop-opacity="0"/></linearGradient></defs><path d="M25 121 C60 117 62 92 105 99 S160 119 188 85 S235 101 270 72 S323 88 353 57 S407 92 440 65 S496 73 530 42 S566 55 580 27 L580 160 L25 160Z" fill="url(#fill)"/><path d="M25 121 C60 117 62 92 105 99 S160 119 188 85 S235 101 270 72 S323 88 353 57 S407 92 440 65 S496 73 530 42 S566 55 580 27" fill="none" stroke="#7666e8" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/><g fill="#fff" stroke="#7666e8" stroke-width="2" vector-effect="non-scaling-stroke"><circle cx="25" cy="121" r="4"/><circle cx="105" cy="99" r="4"/><circle cx="188" cy="85" r="4"/><circle cx="270" cy="72" r="4"/><circle cx="353" cy="57" r="4"/><circle cx="440" cy="65" r="4"/><circle cx="530" cy="42" r="4"/></g><g stroke="#f0f1f5" stroke-dasharray="3 5"><path d="M20 50H585"/><path d="M20 100H585"/><path d="M20 150H585"/></g></svg></div><div class="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></div>
+        <div class="card"><div class="card-head"><h3>What you're learning</h3><span>View all&nbsp; →</span></div><div class="subject-list">
+          <div class="subject"><div class="subject-icon" style="background:#fff3e6">∑</div><div><div class="subject-name">Linear algebra</div><div class="subject-track"><i style="width:72%;background:#f1a358"></i></div></div><div class="subject-score">72%</div></div>
+          <div class="subject"><div class="subject-icon" style="background:#e8f7f3">⌘</div><div><div class="subject-name">Python basics</div><div class="subject-track"><i style="width:86%;background:#58b79a"></i></div></div><div class="subject-score">86%</div></div>
+          <div class="subject"><div class="subject-icon" style="background:#f0edff">◈</div><div><div class="subject-name">Neural networks</div><div class="subject-track"><i style="width:48%;background:#8c7ce9"></i></div></div><div class="subject-score">48%</div></div>
+        </div><div class="memory-card"><div class="memory-title"><span class="mini">✧</span> A little about how you learn</div><div class="memory-text" id="memoryText">You grasp tricky ideas faster when they're connected to a real-world example. Your tutor remembers.</div><div class="memory-tags"><span>Example-first learner</span><span>Morning focus</span></div></div></div>
+      </section>
+      <section class="coach">
+        <div class="card chat-card"><div class="chat-head"><div class="coach-id"><div class="coach-mark"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/></svg></div><div><strong>Your AI study buddy</strong><small><i class="dot"></i><span id="coachStatus">Ready when you are</span></small></div></div><span class="mode-label" id="modeLabel">Memory active</span></div>
+          <div class="messages" id="messages"><div class="bubble">Hey Alex! Last time, we explored eigenvectors using the “direction that stays put” analogy. Want to keep going, or switch it up?</div><div class="bubble system" id="systemBubble">✧ &nbsp; I remember your preference for examples first.</div></div>
+          <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask me anything about what you're learning…" aria-label="Message your AI study buddy"><button aria-label="Send message" type="submit"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></form>
+        </div>
+        <div class="right-stack"><div class="card session-card"><div class="session-row"><strong>Today's session</strong><button id="sessionButton">Continue →</button></div><div class="session-sub">Neural networks · Module 3</div><div class="session-progress"><i></i></div><div class="session-foot"><span>Progress</span><b>3 of 5 lessons</b></div></div>
+          <div class="card memory-status"><div class="memory-orb"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 4 5 4 7s3 4 8 4 8-2 8-4-3-4-8-4Z"/><path d="M4 7v5c0 2 3 4 8 4s8-2 8-4V7"/><path d="M4 12v5c0 2 3 4 8 4s8-2 8-4v-5"/></svg></div><div class="status-copy"><strong>Your memory is growing</strong><small id="memoryStatus">12 learning insights saved</small></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const state = JSON.parse(localStorage.getItem("lumen-state") || '{"messages":[],"memories":[]}');
+    const today = new Date();
+    $("#today").textContent = today.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    $("#dateChip").textContent = "✧  " + today.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+    $("#memoryCount").innerHTML = `${12 + state.memories.length} <span>insights</span>`;
+    $("#memoryStatus").textContent = `${12 + state.memories.length} learning insights saved`;
+
+    let activeSubject = "neural networks";
+    let statusMode = "local";
+    async function init() {
+      try {
+        const response = await fetch("/api/status");
+        const status = await response.json();
+        statusMode = status.mode;
+        if (status.mode === "hindsight") {
+          $("#modeLabel").textContent = "Hindsight connected";
+          $("#memoryStatus").textContent = `Hindsight bank · ${status.bank}`;
+        } else if (status.mode === "hindsight-unavailable") {
+          $("#modeLabel").textContent = "Hindsight offline";
+          $("#coachStatus").textContent = "Reconnect your memory service";
+        } else {
+          $("#modeLabel").textContent = "Local demo memory";
+          $("#memoryStatus").textContent = `${12 + state.memories.length} insights · stored locally`;
+        }
+      } catch {
+        $("#modeLabel").textContent = "Local demo memory";
+      }
+      state.messages.forEach((item) => addBubble(item.text, item.role));
+      if (state.messages.length) $("#systemBubble").remove();
+    }
+
+    function save() { localStorage.setItem("lumen-state", JSON.stringify(state)); }
+    function addBubble(text, role) {
+      const el = document.createElement("div");
+      el.className = `bubble ${role}`;
+      el.textContent = text;
+      $("#messages").append(el);
+      $("#messages").scrollTop = $("#messages").scrollHeight;
+    }
+    function toast(message) {
+      const el = $("#toast"); el.textContent = message; el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    function setSubject(subject) { activeSubject = subject; toast(`Study focus: ${subject}`); }
+
+    $("#chatForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = $("#chatInput");
+      const message = input.value.trim();
+      if (!message) return;
+      input.value = "";
+      addBubble(message, "user");
+      state.messages.push({ role: "user", text: message });
+      save();
+      $("#coachStatus").textContent = "Remembering what you shared…";
+      const typing = document.createElement("div");
+      typing.className = "bubble typing"; typing.innerHTML = "<i></i><i></i><i></i>"; $("#messages").append(typing);
+      try {
+        const response = await fetch("/api/learn", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, subject: activeSubject })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not reach the study coach.");
+        typing.remove();
+        addBubble(result.reply, "assistant");
+        state.messages.push({ role: "assistant", text: result.reply });
+        state.memories.push(message);
+        save();
+        const count = 12 + state.memories.length;
+        $("#memoryCount").innerHTML = `${count} <span>insights</span>`;
+        $("#memoryStatus").textContent = result.mode === "hindsight" ? `Hindsight bank · ${count} insights` : `${count} insights · stored locally`;
+        $("#coachStatus").textContent = result.memories_used ? `Recalled ${result.memories_used} past learning notes` : "Ready when you are";
+        if (result.mode === "hindsight") $("#modeLabel").textContent = "Hindsight connected";
+        if ($("#systemBubble")) $("#systemBubble").remove();
+      } catch (error) {
+        typing.remove();
+        addBubble(`I couldn't save or recall your learning memory: ${error.message}`, "system");
+        $("#coachStatus").textContent = "Memory service needs attention";
+      }
+    });
+
+    document.querySelectorAll(".nav button").forEach((button) => button.addEventListener("click", () => {
+      document.querySelector(".nav button.active")?.classList.remove("active");
+      button.classList.add("active");
+      const page = button.dataset.page;
+      if (page === "AI tutor") $("#chatInput").focus();
+      else if (page === "My memory") toast(`Your coach has saved ${12 + state.memories.length} learning insights.`);
+      else toast(`${page} is ready for your next study session.`);
+    }));
+    $("#resumeButton").addEventListener("click", () => { setSubject("eigenvectors"); $("#chatInput").focus(); });
+    $("#sessionButton").addEventListener("click", () => { setSubject("neural networks"); $("#chatInput").focus(); });
+    $("#streakButton").addEventListener("click", () => toast("Five days in a row — keep your momentum!"));
+    $("#detailsButton").addEventListener("click", () => toast("Your learning insights are up to date."));
+    init();
+  </script>
+</body>
+</html>
